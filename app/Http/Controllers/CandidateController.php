@@ -29,10 +29,10 @@ class CandidateController extends Controller
     public function save(Request $request)
     {
 
-        Candidate::created(
+        Candidate::create(
             [
-                'First_Name' => $request->first_name,
-                'Middle_Name' => $request->middle_name,
+                'First_name' => $request->first_name,
+                'Middle_name' => $request->middle_name,
                 'Last_name' => $request->last_name,
                 'Gender' => $request->gender,
                 'Address' => $request->address,
@@ -52,8 +52,8 @@ class CandidateController extends Controller
     {
         $candidate = Candidate::findOrFail($id);
         $candidate->update([
-            'First_Name' => $request->first_name,
-            'Middle_Name' => $request->middle_name,
+            'First_name' => $request->first_name,
+            'Middle_name' => $request->middle_name,
             'Last_name' => $request->last_name,
             'Gender' => $request->gender,
             'Address' => $request->address,

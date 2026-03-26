@@ -23,6 +23,8 @@
             <option value="male">Male</option>
             <option value="female">Female</option>
         </select>
+        <label>Address</label>
+        <input type="text" name="address" placeholder="Enter Address" required>
         <label>Position</label>
         <select name="position" required>
             <option value="">--Select Position</option>
@@ -39,7 +41,7 @@
     </form>
     <hr>
     <h2>Candidate List</h2>
-    <form method="POST" action="/candidate/search">
+    <form method="GET" action="/candidate/search">
         <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search....">
         <button type="submit">Search</button>
         @if (!empty($search))
