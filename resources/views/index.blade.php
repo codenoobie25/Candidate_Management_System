@@ -9,7 +9,7 @@
 
 <body>
     <h1>Candidate Management System</h1>
-    <form action="" method="POST">
+    <form method="POST" action="/candidate/save">
         @csrf
         <label>First Name</label>
         <input type="text" name="first_name" placeholder="Enter First Name" required>
@@ -39,6 +39,13 @@
     </form>
     <hr>
     <h2>Candidate List</h2>
+    <form method="POST" action="/candidate/search">
+        <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search....">
+        <button type="submit">Search</button>
+        @if (!empty($search))
+        <a href="/candidate">Clear</a>
+        @endif
+    </form>
     <table border="1" cellpadding="10">
         <tr>
             <th>First Name</th>
@@ -65,6 +72,10 @@
         </tr>
         @endforeach
     </table>
+
+    @if ($candidates->isEmpty())
+    <p>No candidates found.</p>
+    @endif
 
 </body>
 
